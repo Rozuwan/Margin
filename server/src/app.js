@@ -11,17 +11,20 @@ app.use(express.json());
 // initialize multer
 const upload = multer({ storage: multer.memoryStorage() });
 
-// upload into multer memory (schema address => image)
+/* POST method 
+ port(/create-post)
+stores image into multer (Temporarily)
+ */
 app.post("/create-post", upload.single("image"), async (req, res) => {
   // error handling
   if (!req.file) {
     return res.status(400).json({ message: "image is required" });
   }
 
-  //   uploaded into image kit
+  //   uploaded into image kit and receives URL
   const image = await uploadImage(req.file);
 
-  // post => image (imagekit and db) , caption(db)
+  // post in db => ImageKit URL and caption
   const post = await Post.create({
     image,
     caption: req.body.caption,
@@ -33,5 +36,15 @@ app.post("/create-post", upload.single("image"), async (req, res) => {
     post,
   });
 });
+
+// gets url and caption
+app.get("/feed", async (req, res) => {
+  // newest post first
+  const posts = await Post.find().sort({ _id: -1 });
+  res.json(posts);
+});
+
+
+
 
 module.exports = app;
