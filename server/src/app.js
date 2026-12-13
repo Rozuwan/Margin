@@ -44,6 +44,15 @@ app.get("/feed", async (req, res) => {
   res.json(posts);
 });
 
+// delete 
+app.delete("/post/:id", async (req, res) => {
+  const post = await Post.findByIdAndDelete(req.params.id);
+  if (!post) {
+    return res.status(404).json({ message: "post not found" });
+  }
+  res.json({ message: "Post deleted", post });
+});
+
 
 
 
