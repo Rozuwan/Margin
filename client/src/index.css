@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #1e3a5f;
+  --color-primary-hover: #16304f;
+  --color-accent: #e0a526;
+  --color-accent-light: #f2cc6b;
+  --color-danger: #b23a2e;
+  --color-danger-hover: #8f2c23;
+  --color-background: #f2ebdd;
+  --color-surface: #fffdf7;
+  --color-text: #1a1a1a;
+  --color-muted: #6b6358;
+  --color-border: #1a1a1a;
+}
+
+body {
+  @apply bg-surface font-sans text-text antialiased;
+}
+
+/* paper grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background: url("/grain.svg");
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
