@@ -11,8 +11,18 @@ async function uploadImage(file) {
     file: await toFile(file.buffer, file.originalname),
     fileName: file.originalname,
   });
-  // returns the url of uploaded image
-  return uploaded.url;
+  // returns the url and id of uploaded image
+  return {
+    url: uploaded.url,
+    fileId: uploaded.fileId,
+  };
 }
 
-module.exports = { uploadImage };
+// delete image from image kit
+async function deleteImage(fileId) {
+  // posts created before fileId was stored can still be deleted
+  if (!fileId) return;
+  await client.files.delete(fileId);
+}
+
+module.exports = { uploadImage, deleteImage };

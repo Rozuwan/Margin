@@ -1,7 +1,7 @@
 const express = require("express");
 const multer = require("multer");
 const Post = require("./models/post.model");
-const { uploadImage } = require("./services/storage.service");
+const { uploadImage, deleteImage } = require("./services/storage.service");
 
 const app = express();
 
@@ -24,9 +24,10 @@ app.post("/create-post", upload.single("image"), async (req, res) => {
   //   uploaded into image kit and receives URL
   const image = await uploadImage(req.file);
 
-  // post in db => ImageKit URL and caption
+  // post in db => ImageKit URL, fileId and caption
   const post = await Post.create({
-    image,
+    image: image.url,
+    imageFileId: image.fileId,
     caption: req.body.caption,
   });
 
@@ -44,16 +45,18 @@ app.get("/feed", async (req, res) => {
   res.json(posts);
 });
 
-// delete 
-app.delete("/post/:id", async (req, res) => {
-  const post = await Post.findByIdAndDelete(req.params.id);
+// delete
+app.delete("/feed/:id", async (req, res) => {
+  const post = await Post.findById(req.params.id);
   if (!post) {
     return res.status(404).json({ message: "post not found" });
   }
+
+  // remove image first; if ImageKit fails the post stays in db
+  await deleteImage(post.imageFileId);
+  await post.deleteOne();
+
   res.json({ message: "Post deleted", post });
 });
-
-
-
 
 module.exports = app;
