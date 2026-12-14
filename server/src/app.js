@@ -30,7 +30,7 @@ app.post("/create-post", upload.single("image"), async (req, res) => {
   const post = await Post.create({
     image: image.url,
     imageFileId: image.fileId,
-    caption: req.body.caption,
+    caption: String(req.body.caption || "").slice(0, 300),
   });
 
   //   status
