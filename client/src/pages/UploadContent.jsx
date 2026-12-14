@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import { House } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
@@ -51,9 +52,19 @@ const UploadContent = () => {
             />
           </label>
 
-          <Button type="submit" className="self-start">
-            Post
-          </Button>
+          <div className="flex items-center gap-3">
+            <Button type="submit">
+              Post
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => navigate("/")}
+            >
+              <House className="h-4 w-4" aria-hidden="true" />
+              Home
+            </Button>
+          </div>
         </form>
 
         {status && (
