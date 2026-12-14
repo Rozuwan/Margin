@@ -31,10 +31,9 @@ const UploadContent = () => {
           type="button"
           aria-label="Back"
           onClick={() => navigate("/")}
-          className="absolute -top-4 -right-4 z-10 inline-flex h-9 items-center gap-1 rounded-full border-2 border-border bg-surface px-3 text-sm font-bold text-muted transition-colors hover:text-text"
+          className="absolute -top-4 -left-4 z-10 grid h-9 w-9 place-items-center rounded-full border-2 border-border bg-surface text-muted transition-colors hover:text-text"
         >
-          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-          Back
+          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
         </button>
 
         <Card className="p-6 sm:p-8">
